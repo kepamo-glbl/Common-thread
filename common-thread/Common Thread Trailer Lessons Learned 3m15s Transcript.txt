@@ -1,0 +1,44 @@
+Common Thread Trailer — Lessons Learned
+Narration transcript | 3:15 | Apple enhanced Evan voice
+
+00:00  What is Common Thread
+Pick a news event. Read how several outlets covered it. Notice which facts come first, who gets quoted, and what each story spends time explaining. That's the idea behind Common Thread.
+
+I wanted to see whether a language model could help a reader spot those choices and point to the words that shaped its judgment.
+
+00:21  How the prototype works
+The prototype runs on my computer. I can choose an event or search for a headline. It groups the articles together and links to the original stories.
+
+I ran the scoring separately. In the interactive comparison, I can see my rating, the original chat rating, and what the model returned when I ran the same story through the API.
+
+00:43  The news sample
+I collected eighteen articles from eight outlets, with three stories for each of six events. I checked the headlines and dates against saved copies and kept the wire-service credit where it appeared.
+
+The stories covered immigration enforcement, jobs, government funding, control of Congress, the Mississippi Senate count, and peace talks between Russia and Ukraine.
+
+01:05  Why we saved whole events
+Before testing, I set aside every article about the jobs report and the funding deadline. Those six articles stayed out of prompt development.
+
+Why keep whole events together? Different outlets covering the same event can reuse the same facts and quotes. Saving both events gave me two fresh topics to test after the scoring instructions were set.
+
+01:27  How a story gets a score
+The model reads the headline and numbered paragraphs. Below fifty means a left lean. Above fifty means a right lean. Fifty means the model sees no clear lean.
+
+Sometimes the model leaves the score blank. In the original test, it did that on a jobs story and a shutdown story because it found too little evidence to assign a direction.
+
+01:50  From chat to the API
+In the original chat test, the model scored four stories. Its scores were seven and a half points away from mine, on average. Giving those same stories an automatic fifty worked equally well.
+
+Then I sent every article to the API three times. All fifty-four calls returned GPT Six Luna. The API told me the model name, but the name didn't identify a dated version.
+
+02:15  What the results mean
+For each story, I took the middle API score. On the six test stories, those scores came closer to mine than automatically giving every story fifty.
+
+On the twelve development stories, the automatic fifty was closer. So the results went both ways. This was a small pilot with two test events and one human rater.
+
+02:37  What we learned
+Repeating a run helps show how much scores can vary. It also showed that a score can look valid while the explanation points the other way. That happened in five of the eighteen first API responses. Check the direction, then check the paragraph and who actually said it.
+
+A blank score is useful when the article gives too little political evidence. With one reader and two test events, I'd treat these scores as a starting point. Keep the explanation beside the number, and let readers decide whether the evidence supports it.
+
+Created with assistance from OpenAI Codex/ChatGPT for adapting Kevin’s narration and producing the video. Human review is pending. Spoken audio generated locally with Apple’s enhanced Evan voice.
